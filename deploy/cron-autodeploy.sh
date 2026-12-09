@@ -17,7 +17,7 @@ SHA="$(git rev-parse HEAD)"
 if [ "$(cat "$STAMP" 2>/dev/null)" != "$SHA" ]; then
   rsync -a \
     --exclude='.git' --exclude='.gitignore' --exclude='.cpanel.yml' \
-    --exclude='README.md' --exclude='deploy/' \
+    --exclude='README.md' --exclude='deploy/' --exclude='screenshots/' \
     ./ "$TARGET"
   echo "$SHA" > "$STAMP"
   echo "$(date '+%F %T') deployed ${SHA:0:7}"
