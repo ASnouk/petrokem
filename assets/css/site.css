@@ -134,3 +134,9 @@ footer{background:var(--brand-dark);color:#cfd5e6;padding:64px 0 0}
  .cta .wrap{flex-direction:column;text-align:center}.sec{padding:48px 0}.split .pic img{height:260px}
  .menu{padding:16px 20px 24px}
 }
+.map iframe{width:100%;height:100%;border:0;display:block}
+.map:has(iframe){background:none;padding:0;overflow:hidden}
+.maplink{display:inline-block;margin-top:10px;font-family:var(--font-ar);font-weight:600;color:var(--brand-secondary)}
+.maplink:hover{text-decoration:underline}
+a[href^="tel:"]{unicode-bidi:isolate;white-space:nowrap}
+.fg a[href^="tel:"]{text-align:right}
