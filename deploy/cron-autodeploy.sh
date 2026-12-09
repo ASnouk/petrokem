@@ -1,12 +1,24 @@
 #!/bin/bash
-# Pull from GitHub and deploy to public_html ONLY when origin/main has new commits.
-# cPanel cron (every 5 min):  /bin/bash /home/petrokem/repositories/<REPO_FOLDER>/deploy/cron-autodeploy.sh
+# Self-contained auto-deploy for cPanel shared hosting (no cPanel "Git Version Control" UI needed).
+# Pulls origin/main and rsyncs into public_html ONLY when there is a commit not yet deployed.
+#
+# cPanel cron, every 5 min (*/5 * * * *) — single line:
+#   cd ~ && ( [ -d petrokem-site/.git ] || git clone -q https://github.com/ASnouk/petrokem.git petrokem-site ) && /bin/bash petrokem-site/deploy/cron-autodeploy.sh >> ~/deploy.log 2>&1
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TARGET="$HOME/public_html/"
+STAMP="$HOME/.petrokem_deployed_sha"
+
 cd "$REPO"
 git fetch -q origin main
-if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
-  git reset -q --hard origin/main
-  /usr/bin/uapi VersionControlDeployment create repository_root="$REPO" >/dev/null 2>&1
-  echo "$(date '+%F %T') deployed $(git rev-parse --short HEAD)" >> /home/petrokem/deploy.log
+git reset -q --hard origin/main
+SHA="$(git rev-parse HEAD)"
+
+if [ "$(cat "$STAMP" 2>/dev/null)" != "$SHA" ]; then
+  rsync -a \
+    --exclude='.git' --exclude='.gitignore' --exclude='.cpanel.yml' \
+    --exclude='README.md' --exclude='deploy/' \
+    ./ "$TARGET"
+  echo "$SHA" > "$STAMP"
+  echo "$(date '+%F %T') deployed ${SHA:0:7}"
 fi
