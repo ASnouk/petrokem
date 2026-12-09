@@ -1,8 +1,8 @@
 #!/bin/bash
 # Pull from GitHub and deploy to public_html ONLY when origin/main has new commits.
-# cPanel cron (every 5 min):  /bin/bash /home/petrokem/repositories/petrokem/deploy/cron-autodeploy.sh
+# cPanel cron (every 5 min):  /bin/bash /home/petrokem/repositories/<REPO_FOLDER>/deploy/cron-autodeploy.sh
 set -euo pipefail
-REPO=/home/petrokem/repositories/petrokem
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
 git fetch -q origin main
 if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
