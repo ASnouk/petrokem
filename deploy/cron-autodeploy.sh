@@ -4,14 +4,14 @@
 # Excluded paths are defined in .gitattributes (export-ignore).
 #
 # cPanel cron, every 5 min (*/5 * * * *) — single line:
-#   cd ~ && ( [ -d petrokem-site/.git ] || git clone -q https://github.com/ASnouk/petrokem.git petrokem-site ) && /bin/bash petrokem-site/deploy/cron-autodeploy.sh >> ~/deploy.log 2>&1
+#   cd ~ && { ( [ -d petrokem-site/.git ] || git clone -q https://github.com/ASnouk/petrokem.git petrokem-site ) && cd petrokem-site && git fetch -q origin && git reset -q --hard origin/main && /bin/bash deploy/cron-autodeploy.sh; } >> ~/deploy.log 2>&1
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TARGET="$HOME/public_html"
 STAMP="$HOME/.petrokem_deployed_sha"
 
 cd "$REPO"
-git fetch -q origin main
+git fetch -q origin
 git reset -q --hard origin/main
 SHA="$(git rev-parse HEAD)"
 
