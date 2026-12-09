@@ -1,0 +1,14 @@
+# Secrets & server-only config — keep on the server, never in Git
+.env
+*.env
+config.local.php
+wp-config.php
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Logs & caches
+*.log
+error_log
+cache/
