@@ -1,0 +1,6 @@
+# Excluded from deploy (git archive) — repo-only files
+.git*            export-ignore
+.cpanel.yml      export-ignore
+README.md        export-ignore
+deploy/          export-ignore
+screenshots/     export-ignore
